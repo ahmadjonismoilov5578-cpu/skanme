@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТЕЗКОР ТЎЛОВ</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #111111 0%, #1a1a1a 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card-box {
+      width: 100%;
+      max-width: 420px;
+      background: #1f1f1f;
+      border: 1px solid #2f2f2f;
+      border-radius: 24px;
+      padding: 28px 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    .taxi-badge {
+      display: inline-block;
+      background: #ffd700;
+      color: #111111;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+      color: #ffd700;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: #cfcfcf;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .driver-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .card-label {
+      font-size: 14px;
+      color: #bbbbbb;
+      margin-bottom: 8px;
+    }
+
+    .card-number {
+      background: #111111;
+      border: 1px solid #333333;
+      border-radius: 18px;
+      padding: 18px 14px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #ffffff;
+      margin-bottom: 20px;
+      word-break: break-word;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #ffd700;
+      color: #111111;
+    }
+
+    .btn-secondary {
+      background: #2b2b2b;
+      color: #ffffff;
+      border: 1px solid #3b3b3b;
+    }
+
+    .btn-call {
+      background: #ffffff;
+      color: #111111;
+      text-decoration: none;
+      display: block;
+    }
+
+    .phone-box {
+      margin-top: 8px;
+      font-size: 15px;
+      color: #d2d2d2;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #8f8f8f;
+      line-height: 1.5;
+    }
+
+    .success {
+      margin-top: 10px;
+      color: #ffd700;
+      font-size: 14px;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card-box">
+    <div class="taxi-badge">ТЕЗКОР ТЎЛОВ САХИФАСИ</div>
+
+    <h1>🚕ДОНИЁРЖОН ДОИМ ҲИЗМАТДА</h1>
+    <div class="subtitle">
+      ҚУЙИДАГИ КАРТА РАҚАМИГА ТЎЛОВ ҚИЛИШИНГИЗ МУМКИН
+    </div>
+
+    <div class="driver-name">ДОНИЁРЖОН ЧИМЁН ТАКСИ</div>
+
+    <div class="card-label">КАРТА РАҚАМИ</div>
+    <div class="card-number" id="cardNumber">4073 4200 8224 2524</div>
+
+    <button class="btn btn-primary" onclick="copyCard()">
+      📋 КАРТАНИ НУСҲАЛАШ
+    </button>
+
+    <button class="btn btn-secondary" onclick="saveContact()">
+      ➕ КОНТАКТГА ҚЎШИШ
+    </button>
+
+    <a class="btn btn-call" href="tel:+998940598885">
+      📞 ТЕЛЕФОН ҚИЛИШ
+    </a>
+
+    <div class="phone-box">Telefon: +998 94 059 88 85</div>
+    <div class="success" id="successText"></div>
+
+    <div class="footer-note">
+      ТЎЛОВ ҚИЛГАЧ ҲАЙДОВЧИНИ ОГОҲЛАНТИРИБ ҚЎЙИНГ
+    </div>
+  </div>
+
+  <script>
+    function copyCard() {
+      const cardText = document.getElementById("cardNumber").innerText;
+      navigator.clipboard.writeText(cardText).then(() => {
+        document.getElementById("successText").innerText = "Karta raqami nusxalandi";
+      }).catch(() => {
+        document.getElementById("successText").innerText = "Nusxalashda xatolik bo‘ldi";
+      });
+    }
+
+    function saveContact() {
+      const vcard = `BEGIN:VCARD
+VERSION:3.0
+FN:DONIYORJON Chimyon taxi
+TEL;TYPE=CELL:+998940598885
+END:VCARD`;
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "DONIYORJON-Chimyon-taxi.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      URL.revokeObjectURL(url);
+
+      document.getElementById("successText").innerText = "Kontakt fayli yuklab olindi";
+    }
+  </script>
+</body>
+</html>
